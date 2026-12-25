@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Ruína Verde</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="960" height="540" aria-label="Jogo Ruína Verde"></canvas>
+
+    <section id="hud" class="hidden">
+      <div class="panel stats">
+        <div class="stat-row"><span>VIDA</span><div class="bar"><i id="health-bar"></i></div><b id="health-text">100</b></div>
+        <div class="stat-row"><span>ENERGIA</span><div class="bar stamina"><i id="stamina-bar"></i></div><b id="stamina-text">100</b></div>
+        <div class="day">DIA <b id="day">1</b></div>
+      </div>
+      <div class="panel inventory" id="inventory">
+        <div><span class="key">1</span><span class="item-icon">🔪</span><b id="knife-count">—</b></div>
+        <div><span class="key">2</span><span class="item-icon">🪵</span><b id="wood-count">0</b></div>
+        <div><span class="key">3</span><span class="item-icon">🧱</span><b id="stone-count">0</b></div>
+        <div><span class="key">4</span><span class="item-icon">🍄</span><b id="food-count">0</b></div>
+        <div><span class="key">5</span><span class="item-icon">⛏️</span><b id="bandage-count">0</b></div>
+      </div>
+      <div id="objective">ESCOLHA UMA DIREÇÃO</div>
+      <div id="toast"></div>
+    </section>
+
+    <section id="menu" class="overlay">
+      <div class="menu-card">
+        <p class="eyebrow">PROTÓTIPO DE SOBREVIVÊNCIA</p>
+        <h1>RUÍNA<br/><em>VERDE</em></h1>
+        <p class="subtitle">A floresta cresceu sobre as cidades.<br/>Você não foi o único a sobreviver.</p>
+        <button id="start-button">INICIAR SOBREVIÊNCIA</button>
+        <p class="controls">WASD · MOVER &nbsp;&nbsp; MOUSE · MIRAR &nbsp;&nbsp; CLICK · ATACAR<br/>E · COLETAR &nbsp;&nbsp; 5 · CURAR &nbsp;&nbsp; SHIFT · CORRER</p>
+      </div>
+    </section>
+
+    <section id="game-over" class="overlay hidden">
+      <div class="menu-card">
+        <p class="eyebrow">A FLORESTA TE REIVINDICOU</p>
+        <h1>FIM DA<br/><em>JORNADA</em></h1>
+        <p class="subtitle">Sobreviveu até o dia <b id="final-day">1</b></p>
+        <button id="restart-button">TENTAR NOVAMENTE</button>
+      </div>
+    </section>
+
+    <div id="touch-controls" class="hidden">
+      <div id="joystick"><div id="stick"></div></div>
+      <button id="touch-action" class="touch-button">ATACAR</button>
+      <button id="touch-interact" class="touch-button small">E</button>
+      <button id="touch-heal" class="touch-button small">+</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

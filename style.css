@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Roboto+Condensed:wght@400;700&display=swap');
+:root { --ink:#171c18; --paper:#e7dfbe; --green:#b7ca66; --red:#b64b3c; }
+* { box-sizing:border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#101510; font-family:'Roboto Condensed',sans-serif; }
+#game-shell { position:relative; width:100%; height:100%; display:grid; place-items:center; background:#101510; }
+canvas { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; cursor:crosshair; }
+.hidden { display:none !important; }
+.overlay { position:absolute; inset:0; z-index:20; display:grid; place-items:center; background:radial-gradient(circle at 65% 45%,rgba(39,54,37,.15),rgba(10,14,11,.86)), linear-gradient(90deg,rgba(12,18,13,.96) 0 38%,transparent 75%); }
+.menu-card { width:min(520px,86vw); margin-right:min(38vw,480px); color:var(--paper); text-shadow:2px 3px 0 #101510; }
+.eyebrow { color:var(--green); letter-spacing:.24em; font-weight:700; font-size:12px; border-left:3px solid var(--green); padding-left:10px; }
+h1 { margin:12px 0 18px; font-family:'Black Ops One',Impact,sans-serif; font-size:clamp(58px,9vw,112px); line-height:.76; letter-spacing:-.05em; transform:scaleX(.82); transform-origin:left; }
+h1 em { color:var(--green); font-style:normal; }
+.subtitle { color:#c8c3a9; font-size:clamp(14px,2vw,19px); line-height:1.5; }
+button { border:0; color:#171c18; background:var(--paper); font-family:'Roboto Condensed',sans-serif; font-weight:700; letter-spacing:.08em; cursor:pointer; box-shadow:5px 5px 0 rgba(0,0,0,.55); }
+#start-button,#restart-button { margin-top:18px; padding:15px 22px; }
+button:hover { background:var(--green); transform:translateY(-2px); }
+.controls { margin-top:30px; color:#8f967b; font-size:11px; letter-spacing:.04em; line-height:1.8; }
+#hud { position:absolute; inset:0; z-index:10; pointer-events:none; color:var(--paper); }
+.panel { position:absolute; background:rgba(18,24,19,.78); border:2px solid rgba(231,223,190,.18); box-shadow:4px 4px 0 rgba(0,0,0,.25); }
+.stats { left:18px; top:18px; width:230px; padding:10px 12px; }
+.stat-row { display:grid; grid-template-columns:48px 1fr 28px; align-items:center; gap:7px; height:24px; font-size:11px; font-weight:700; }
+.bar { height:8px; background:#090d09; border:1px solid #4c5143; }
+.bar i { display:block; height:100%; width:100%; background:var(--red); transition:width .15s; }
+.bar.stamina i { background:#b4ba78; }
+.stat-row b { text-align:right; }
+.day { margin-top:6px; border-top:1px solid rgba(231,223,190,.15); padding-top:7px; color:#aeb3a0; font-size:10px; letter-spacing:.12em; }
+.day b { color:var(--paper); }
+.inventory { right:18px; bottom:18px; display:flex; gap:5px; padding:7px; }
+.inventory div { position:relative; width:48px; height:48px; display:grid; place-items:center; background:#263027; border:1px solid #4d5544; }
+.item-icon { filter:grayscale(.2) sepia(.15); font-size:21px; }
+.inventory b { position:absolute; right:3px; bottom:1px; font-size:11px; }
+.key { position:absolute; left:3px; top:1px; color:#8f967b; font-size:8px; }
+#objective { position:absolute; left:50%; bottom:26px; transform:translateX(-50%); font-size:10px; letter-spacing:.15em; color:#bbc2a7; text-shadow:1px 2px #111; }
+#toast { position:absolute; left:50%; top:22%; transform:translate(-50%,-50%); padding:8px 12px; background:rgba(18,24,19,.82); border-left:3px solid var(--green); font-size:13px; opacity:0; transition:opacity .2s; }
+#toast.show { opacity:1; }
+#touch-controls { position:absolute; inset:0; z-index:15; pointer-events:none; }
+.touch-button { pointer-events:auto; position:absolute; right:25px; bottom:76px; width:68px; height:68px; border-radius:50%; color:var(--paper); background:rgba(38,48,39,.8); border:2px solid rgba(231,223,190,.35); box-shadow:none; }
+.touch-button.small { width:48px; height:48px; right:112px; bottom:30px; }
+#touch-heal { right:28px; bottom:160px; }
+#joystick { pointer-events:auto; position:absolute; left:26px; bottom:34px; width:112px; height:112px; border-radius:50%; background:rgba(38,48,39,.45); border:2px solid rgba(231,223,190,.22); }
+#stick { position:absolute; left:36px; top:36px; width:40px; height:40px; border-radius:50%; background:rgba(231,223,190,.45); }
+@media (pointer:fine) { #touch-controls { display:none !important; } }
+@media (max-aspect-ratio:1/1) { .menu-card { margin:0; text-align:left; } .overlay { background:rgba(10,14,11,.82); } h1 { font-size:20vw; } }
